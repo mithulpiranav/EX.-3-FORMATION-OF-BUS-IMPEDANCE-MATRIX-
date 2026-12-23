@@ -28,48 +28,42 @@ the elements are connected.
 ```
 Program:
 ```
-clc;  
-clear all;  
-close all 
-%      From     To      R+jX        Identi 
-ldata=[ 0         1        1.2j           0 
-            0         2        1.5j           0 
-            1         2        0.2j           1 
-  1     3        0.3j           0 
-  2     3        0.15j    1] 
-FB=ldata(:,1); TB=ldata(:,2); ZB=ldata(:,3); 
-LI=ldata(:,4); nbr=length(FB); nbus=max(max(FB),max(TB)); 
-%RULE-1 
-for I=1:nbr 
-if FB(I)==0 |TB(I)==0 
-        K=max(FB(I),TB(I)); 
-        Zbus(K,K)=ZB(I); 
-    end; 
-end; 
-%RULE-2 
-for I=1:nbr; 
-    if FB(I)>0 & TB(I)>0 
-        if LI(I)==0 
-            Zbus(:,TB(I))=Zbus(:,FB(I)); 
-            Zbus(TB(I),:)=Zbus(FB(I),:); 
-            Zbus(TB(I),TB(I))=ZB(I)+Zbus(TB(I),TB(I)); 
-        end; 
-    end; 
-end; 
-%RULE-3 
-for I=1:nbr; 
-    if FB(I)>0 & TB(I)>0
-if LI(I)==1 
-DelZ=Zbus(:,TB(I))-Zbus(:,FB(I)); 
-ZLL=ZB(I)+Zbus(TB(I),TB(I))+Zbus(FB(I),FB(I))-2*Zbus(FB(I),TB(I)); 
-P=DelZ*DelZ.'/(ZLL); 
-Zbus=Zbus-P; 
-end; 
-end; 
-end; 
+clc; 
+clear all; 
+close all
+% From To R+jX Identi
+ldata=[ 0 1 1.0j 0
+        0 2 1.25j 0
+        1 2 0.25j 1
+        2 3 0.05j 0 ]
+FB=ldata(:,1); 
+TB=ldata(:,2);
+ZB=ldata(:,3);
+LI=ldata(:,4); 
+nbr=length(FB); 
+nbus=max(max(FB),max(TB));
+%RULE-1
+for I=1:nbr
+if FB(I)==0 |TB(I)==0 K=max(FB(I),TB(I));
+Zbus(K,K)=ZB(I);
+end; end;
+%RULE-2
+for I=1:nbr;
+if FB(I)>0 & TB(I)>0 if LI(I)==0 Zbus(:,TB(I))=Zbus(:,FB(I));
+Zbus(TB(I),:)=Zbus(FB(I),:);
+Zbus(TB(I),TB(I))=ZB(I)+Zbus(TB(I),TB(I));
+end; end;
+end;
+%RULE-3
+for I=1:nbr;
+if FB(I)>0 & TB(I)>0 if LI(I)==1
+DelZ=Zbus(:,TB(I))-Zbus(:,FB(I)); ZLL=ZB(I)+Zbus(TB(I),TB(I))+Zbus(FB(I),FB(I))-2*Zbus(FB(I),TB(I)); P=DelZ*DelZ.'/(ZLL);
+Zbus=Zbus-P; end;
+end; end;
 ZBUS=Zbus
 ```
 # OUTPUT:
+<img width="782" height="337" alt="image" src="https://github.com/user-attachments/assets/1d70765b-5912-418f-82eb-813c2cb858c3" />
 
 # RESULT: 
 Bus impedance Matrix for the given network is formed using Mat Lab program and 
